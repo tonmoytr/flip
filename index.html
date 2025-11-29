@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>$FLIP - What the $flip is goin on</title>
+    <link rel="shortcut icon" href="./flip.jpg" type="image/x-icon" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Comic Neue", cursive;
+      }
+
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Fredoka One", cursive;
+      }
+
+      :root {
+        --primary: #ff6b35;
+        --secondary: #f7c531;
+        --accent: #4ecdc4;
+        --pink: #ff69b4;
+        --purple: #9b59b6;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
+        overflow-x: hidden;
+      }
+
+      /* Floating shapes */
+      .floating-shape {
+        position: absolute;
+        animation: float 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-30px) rotate(10deg);
+        }
+      }
+
+      @keyframes float-reverse {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(30px) rotate(-10deg);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px var(--primary), 0 0 40px var(--secondary);
+        }
+        50% {
+          box-shadow: 0 0 40px var(--primary), 0 0 80px var(--secondary);
+        }
+      }
+
+      @keyframes bounce-in {
+        0% {
+          transform: scale(0);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes wiggle {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+
+      @keyframes rainbow {
+        0% {
+          filter: hue-rotate(0deg);
+        }
+        100% {
+          filter: hue-rotate(360deg);
+        }
+      }
+
+      @keyframes slide-up {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes flip-coin {
+        0% {
+          transform: rotateY(0deg);
+        }
+        100% {
+          transform: rotateY(360deg);
+        }
+      }
+
+      .animate-wiggle {
+        animation: wiggle 0.5s ease-in-out infinite;
+      }
+
+      .animate-rainbow {
+        animation: rainbow 3s linear infinite;
+      }
+
+      .animate-flip {
+        animation: flip-coin 2s ease-in-out infinite;
+      }
+
+      .animate-pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+
+      .animate-slide-up {
+        animation: slide-up 0.8s ease-out forwards;
+      }
+
+      .animate-bounce-custom {
+        animation: bounce-in 0.6s ease-out;
+      }
+
+      /* Marquee */
+      .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .marquee-content {
+        display: inline-block;
+        animation: marquee 20s linear infinite;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Coin styling */
+      .coin {
+        width: 500px;
+        height: auto;
+        background: linear-gradient(145deg, #ffd700, #ff8c00, #ff6b35);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        box-shadow: 0 0 30px rgba(255, 107, 53, 0.5),
+          inset 0 -10px 30px rgba(0, 0, 0, 0.3),
+          inset 0 10px 30px rgba(255, 255, 255, 0.3);
+        border: 8px solid #ffd700;
+      }
+
+      /* Button styles */
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.05) rotate(-2deg);
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shine 3s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -50%;
+        }
+        100% {
+          left: 150%;
+        }
+      }
+
+      /* Card styles */
+      .card-glow {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .card-glow:hover {
+        transform: translateY(-10px) rotate(1deg);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px rgba(78, 205, 196, 0.3);
+      }
+
+      /* Tokenomics pie chart */
+      .pie-chart {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--primary) 0% 40%,
+          var(--secondary) 40% 70%,
+          var(--accent) 70% 90%,
+          var(--pink) 90% 100%
+        );
+        position: relative;
+      }
+
+      .pie-chart::after {
+        content: "$FLIP";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 120px;
+        background: #1a1a2e;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Fredoka One", cursive;
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      /* Stars background */
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Navbar */
+      .navbar {
+        backdrop-filter: blur(10px);
+        background: rgba(26, 26, 46, 0.8);
+      }
+
+      /* Section dividers */
+      .wave-divider {
+        height: 100px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ff6b35' fill-opacity='0.3' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,133.3C672,117,768,139,864,165.3C960,192,1056,224,1152,218.7C1248,213,1344,171,1392,149.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E")
+          no-repeat bottom;
+        background-size: cover;
+      }
+
+      /* Social icons */
+      .social-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .social-icon:hover {
+        transform: scale(1.2) rotate(10deg);
+      }
+
+      /* Steps */
+      .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: white;
+      }
+
+      /* Scroll animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Mobile menu */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating Shapes -->
+    <div
+      class="floating-shape text-6xl"
+      style="top: 10%; left: 5%; animation-delay: 0s"
+    >
+      🪙
+    </div>
+    <div
+      class="floating-shape text-4xl"
+      style="top: 20%; right: 10%; animation-delay: 1s"
+    >
+      💰
+    </div>
+    <div
+      class="floating-shape text-5xl"
+      style="top: 60%; left: 3%; animation-delay: 2s"
+    >
+      🚀
+    </div>
+    <div
+      class="floating-shape text-4xl"
+      style="top: 40%; right: 5%; animation-delay: 0.5s"
+    >
+      ⭐
+    </div>
+    <div
+      class="floating-shape text-6xl"
+      style="top: 80%; right: 8%; animation-delay: 1.5s"
+    >
+      🌙
+    </div>
+    <div
+      class="floating-shape text-3xl"
+      style="top: 70%; left: 8%; animation-delay: 2.5s"
+    >
+      ✨
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div
+          class="logo text-3xl text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-yellow-400 to-pink-400 animate-wiggle"
+        >
+          $FLIP
+        </div>
+        <div class="hidden md:flex gap-8 text-lg">
+          <a href="#home" class="hover:text-yellow-400 transition-colors"
+            >Home</a
+          >
+          <a href="#about" class="hover:text-yellow-400 transition-colors"
+            >About</a
+          >
+          <a href="#tokenomics" class="hover:text-yellow-400 transition-colors"
+            >Tokenomics</a
+          >
+          <a href="#howtobuy" class="hover:text-yellow-400 transition-colors"
+            >How to Buy</a
+          >
+          <a href="#contact" class="hover:text-yellow-400 transition-colors"
+            >Contact</a
+          >
+        </div>
+        <a href="buylink">
+          <button
+            class="btn-primary px-6 py-2 rounded-full font-bold hidden md:block"
+          >
+            Buy $FLIP
+          </button>
+        </a>
+        <button class="md:hidden text-3xl" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      class="mobile-menu fixed top-0 right-0 h-full w-64 bg-gray-900 z-50 p-6"
+      id="mobileMenu"
+    >
+      <button class="text-3xl mb-8" onclick="toggleMobileMenu()">✕</button>
+      <div class="flex flex-col gap-6 text-xl">
+        <a href="#home" onclick="toggleMobileMenu()">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()">About</a>
+        <a href="#tokenomics" onclick="toggleMobileMenu()">Tokenomics</a>
+        <a href="#howtobuy" onclick="toggleMobileMenu()">How to Buy</a>
+        <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="min-h-screen flex items-center justify-center px-6 py-20 relative"
+    >
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-center md:text-left">
+          <h1
+            class="text-6xl md:text-8xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-yellow-400 to-pink-400 animate-rainbow"
+          >
+            $FLIP
+          </h1>
+          <p class="text-2xl md:text-4xl mb-6 text-yellow-300 animate-wiggle">
+            What the $flip is goin on?! 🤯
+          </p>
+          <p class="text-lg md:text-xl text-gray-300 mb-8">
+            The most flippin' crazy meme coin on Solana! Join the flip
+            revolution and let's send it to the moon together! 🚀🌕
+          </p>
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+          >
+            <a href="buylink">
+              <button
+                class="btn-primary px-8 py-4 rounded-full text-xl font-bold"
+              >
+                Buy $FLIP Now
+              </button>
+            </a>
+            <a href="chartlink">
+              <button
+                class="px-8 py-4 rounded-full text-xl font-bold border-2 border-yellow-400 hover:bg-yellow-400 hover:text-black transition-all"
+              >
+                View Chart
+              </button>
+            </a>
+          </div>
+          <!-- <div class="mt-8 flex gap-6 justify-center md:justify-start">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-yellow-400">10B+</div>
+              <div class="text-gray-400">Total Supply</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-pink-400">50K+</div>
+              <div class="text-gray-400">Holders</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-cyan-400">$1M+</div>
+              <div class="text-gray-400">Market Cap</div>
+            </div>
+          </div> -->
+        </div>
+        <div class="flex justify-center relative">
+          <img
+            src="./flip.jpg"
+            alt="FLIP Coin"
+            class="coin animate-flip w-48 h-48 md:w-64 md:h-64 object-contain"
+          />
+          <div class="absolute -top-10 -right-10 text-6xl animate-bounce">
+            💫
+          </div>
+          <div class="absolute -bottom-10 -left-10 text-5xl animate-pulse">
+            ✨
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+      <!-- Marquee -->
+      <div
+        class="marquee-container bg-gradient-to-r from-orange-500 via-yellow-500 to-pink-500 py-3"
+      >
+        <div class="marquee-content font-bold text-xl text-black">
+          <span class="mx-8">🪙 $FLIP TO THE MOON 🚀</span>
+          <span class="mx-8">💎 DIAMOND HANDS ONLY 💎</span>
+          <span class="mx-8">🔥 WHAT THE $FLIP IS GOIN ON 🔥</span>
+          <span class="mx-8">⚡ POWERED BY SOLANA ⚡</span>
+          <span class="mx-8">🌙 FLIP IT LIKE IT'S HOT 🌙</span>
+          <span class="mx-8">🪙 $FLIP TO THE MOON 🚀</span>
+          <span class="mx-8">💎 DIAMOND HANDS ONLY 💎</span>
+          <span class="mx-8">🔥 WHAT THE $FLIP IS GOIN ON 🔥</span>
+          <span class="mx-8">⚡ POWERED BY SOLANA ⚡</span>
+          <span class="mx-8">🌙 FLIP IT LIKE IT'S HOT 🌙</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+        <h2
+          class="text-5xl md:text-6xl font-bold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-400"
+        >
+          What is $FLIP?
+        </h2>
+        <p class="text-xl text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+          Flip your expectations! We're not just another meme coin...
+        </p>
+
+        <!-- <div class="grid md:grid-cols-3 gap-8 reveal">
+          <div class="card-glow rounded-3xl p-8 text-center">
+            <div class="text-6xl mb-4">🎰</div>
+            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Flip & Win</h3>
+            <p class="text-gray-300">
+              Every flip is a chance to win big! Our unique tokenomics reward
+              holders with every transaction. The more you HODL, the more you
+              earn!
+            </p>
+          </div>
+          <div class="card-glow rounded-3xl p-8 text-center">
+            <div class="text-6xl mb-4">🔒</div>
+            <h3 class="text-2xl font-bold mb-4 text-cyan-400">100% Safe</h3>
+            <p class="text-gray-300">
+              Liquidity locked forever, contract renounced, and fully audited.
+              We're here for the long flip! No rugs, only rockets! 🚀
+            </p>
+          </div>
+          <div class="card-glow rounded-3xl p-8 text-center">
+            <div class="text-6xl mb-4">👥</div>
+            <h3 class="text-2xl font-bold mb-4 text-pink-400">
+              Community First
+            </h3>
+            <p class="text-gray-300">
+              Built by flippers, for flippers! Join our amazing community and be
+              part of the most entertaining project in crypto!
+            </p>
+          </div>
+        </div> -->
+
+        <div class="mt-16 card-glow rounded-3xl p-8 md:p-12 reveal">
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 class="text-3xl font-bold mb-6 text-yellow-400">
+                The $FLIP Story
+              </h3>
+              <p class="text-gray-300 text-lg mb-4">
+                Born from the chaos of the crypto world, $FLIP emerged asking
+                the question everyone's thinking: "What the $flip is goin on?!"
+              </p>
+              <p class="text-gray-300 text-lg mb-4">
+                We saw the market flipping out, so we decided to embrace it!
+                $FLIP represents the unpredictable, exciting, and absolutely
+                wild nature of meme coins.
+              </p>
+              <p class="text-gray-300 text-lg">
+                Whether the market goes up, down, or sideways - we just keep
+                flipping!
+              </p>
+            </div>
+            <div class="flex justify-center">
+              <img
+                src="./flip.jpg"
+                alt="FLIP Coin"
+                class="coin animate-flip w-48 h-48 md:w-64 md:h-64 object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee 2 -->
+    <div
+      class="marquee-container bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 py-3"
+    >
+      <div
+        class="marquee-content font-bold text-xl text-white"
+        style="animation-direction: reverse"
+      >
+        <span class="mx-8">🎯 FLIP IT 🎯</span>
+        <span class="mx-8">💜 LOVE IT 💜</span>
+        <span class="mx-8">🎪 HODL IT 🎪</span>
+        <span class="mx-8">🎭 FLIP IT AGAIN 🎭</span>
+        <span class="mx-8">🎨 NEVER STOP FLIPPING 🎨</span>
+        <span class="mx-8">🎯 FLIP IT 🎯</span>
+        <span class="mx-8">💜 LOVE IT 💜</span>
+        <span class="mx-8">🎪 HODL IT 🎪</span>
+        <span class="mx-8">🎭 FLIP IT AGAIN 🎭</span>
+        <span class="mx-8">🎨 NEVER STOP FLIPPING 🎨</span>
+      </div>
+    </div>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2
+          class="text-5xl md:text-6xl font-bold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400"
+        >
+          Tokenomics
+        </h2>
+        <p class="text-xl text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+          Fair, simple, and designed for maximum flipping potential!
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+          <div class="flex justify-center">
+            <div
+              class="pie-chart animate-spin"
+              style="animation-duration: 20s"
+            ></div>
+          </div>
+          <div class="space-y-6">
+            <div class="card-glow rounded-2xl p-6 flex items-center gap-4">
+              <div class="w-6 h-6 rounded-full bg-orange-500"></div>
+              <div>
+                <div class="text-2xl font-bold">FLIP</div>
+                <div class="text-gray-400">Token Name</div>
+              </div>
+            </div>
+            <div class="card-glow rounded-2xl p-6 flex items-center gap-4">
+              <div class="w-6 h-6 rounded-full bg-yellow-500"></div>
+              <div>
+                <div class="text-2xl font-bold">1 BILLION $FLIP</div>
+                <div class="text-gray-400">Total Supply of $FLIP</div>
+              </div>
+            </div>
+            <div class="card-glow rounded-2xl p-6 flex items-center gap-4">
+              <div class="w-6 h-6 rounded-full bg-cyan-500"></div>
+              <div>
+                <div class="text-2xl font-bold">ZERO %</div>
+                <div class="text-gray-400">BUY/SELL</div>
+              </div>
+            </div>
+            <div class="card-glow rounded-2xl p-6 flex items-center gap-4">
+              <div class="w-6 h-6 rounded-full bg-pink-500"></div>
+              <div>
+                <div class="text-2xl font-bold">BURNED</div>
+                <div class="text-gray-400">LIQUIDITY POOL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 reveal">
+          <div class="card-glow rounded-2xl p-6 text-center">
+            <div class="text-4xl mb-2">🔥</div>
+            <div class="text-2xl font-bold text-orange-400">0%</div>
+            <div class="text-gray-400">Buy Tax</div>
+          </div>
+          <div class="card-glow rounded-2xl p-6 text-center">
+            <div class="text-4xl mb-2">💸</div>
+            <div class="text-2xl font-bold text-yellow-400">0%</div>
+            <div class="text-gray-400">Sell Tax</div>
+          </div>
+          <div class="card-glow rounded-2xl p-6 text-center">
+            <div class="text-4xl mb-2">🔒</div>
+            <div class="text-2xl font-bold text-cyan-400">100%</div>
+            <div class="text-gray-400">LP Burned</div>
+          </div>
+          <div class="card-glow rounded-2xl p-6 text-center">
+            <div class="text-4xl mb-2">✅</div>
+            <div class="text-2xl font-bold text-green-400">Renounced</div>
+            <div class="text-gray-400">Contract</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Buy Section -->
+    <section id="howtobuy" class="py-20 px-6 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div
+          class="absolute top-10 left-10 w-40 h-40 bg-yellow-500 rounded-full blur-3xl"
+        ></div>
+        <div
+          class="absolute bottom-10 right-10 w-60 h-60 bg-pink-500 rounded-full blur-3xl"
+        ></div>
+        <div
+          class="absolute top-1/2 left-1/2 w-40 h-40 bg-cyan-500 rounded-full blur-3xl"
+        ></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <h2
+          class="text-5xl md:text-6xl font-bold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-cyan-400"
+        >
+          How to Buy $FLIP
+        </h2>
+        <p class="text-xl text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+          Get your $FLIP in just 4 easy steps on Solana!
+        </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+          <div class="card-glow rounded-3xl p-8 text-center relative">
+            <div
+              class="step-number absolute -top-5 left-1/2 transform -translate-x-1/2"
+            >
+              1
+            </div>
+            <div class="text-5xl mb-4 mt-4">👻</div>
+            <h3 class="text-xl font-bold mb-3 text-yellow-400">Get a Wallet</h3>
+            <p class="text-gray-300">
+              Download Phantom or Solflare wallet. These are the most popular
+              Solana wallets!
+            </p>
+          </div>
+          <div class="card-glow rounded-3xl p-8 text-center relative">
+            <div
+              class="step-number absolute -top-5 left-1/2 transform -translate-x-1/2"
+            >
+              2
+            </div>
+            <div class="text-5xl mb-4 mt-4">💳</div>
+            <h3 class="text-xl font-bold mb-3 text-cyan-400">Buy SOL</h3>
+            <p class="text-gray-300">
+              Purchase SOL from an exchange and send it to your wallet. You'll
+              need some for gas fees!
+            </p>
+          </div>
+          <div class="card-glow rounded-3xl p-8 text-center relative">
+            <div
+              class="step-number absolute -top-5 left-1/2 transform -translate-x-1/2"
+            >
+              3
+            </div>
+            <div class="text-5xl mb-4 mt-4">🔄</div>
+            <h3 class="text-xl font-bold mb-3 text-pink-400">Go to Raydium</h3>
+            <p class="text-gray-300">
+              Visit Raydium or Jupiter. Connect your wallet and paste the $FLIP
+              contract address.
+            </p>
+          </div>
+          <div class="card-glow rounded-3xl p-8 text-center relative">
+            <div
+              class="step-number absolute -top-5 left-1/2 transform -translate-x-1/2"
+            >
+              4
+            </div>
+            <div class="text-5xl mb-4 mt-4">🎉</div>
+            <h3 class="text-xl font-bold mb-3 text-green-400">
+              Swap for $FLIP
+            </h3>
+            <p class="text-gray-300">
+              Set slippage to 1-3%, enter amount, and swap! Welcome to the flip
+              fam! 🚀
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 card-glow rounded-3xl p-8 text-center reveal">
+          <h3 class="text-2xl font-bold mb-4 text-yellow-400">
+            Contract Address
+          </h3>
+          <div
+            class="bg-black/30 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-center gap-4"
+          >
+            <code class="text-sm md:text-lg text-cyan-400 break-all"
+              >XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</code
+            >
+            <button
+              onclick="copyAddress()"
+              class="btn-primary px-6 py-2 rounded-full font-bold text-sm"
+            >
+              📋 Copy
+            </button>
+          </div>
+          <p class="text-gray-400 mt-4 text-sm">
+            ⚠️ Always verify the contract address before buying!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2
+          class="text-5xl md:text-6xl font-bold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400"
+        >
+          Join The Flip Fam
+        </h2>
+        <p class="text-xl text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+          Connect with us and never miss a flip!
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-12 reveal">
+          <a href="ttlink" class="card-glow rounded-3xl p-8 text-center group">
+            <div class="flex justify-center mb-4 group-hover:animate-bounce">
+              <svg
+                class="w-16 h-16 text-white"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 text-cyan-400">Twitter / X</h3>
+            <p class="text-gray-400">Follow for updates & memes</p>
+            <!-- <p class="text-yellow-400 mt-2">@FlipCoinSol</p> -->
+          </a>
+          <a href="tglink" class="card-glow rounded-3xl p-8 text-center group">
+            <div class="flex justify-center mb-4 group-hover:animate-bounce">
+              <svg
+                class="w-16 h-16 text-[#26A5E4]"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 text-blue-400">Telegram</h3>
+            <p class="text-gray-400">Join the community chat</p>
+            <!-- <p class="text-yellow-400 mt-2">t.me/FlipCoinOfficial</p> -->
+          </a>
+          <a href="#" class="card-glow rounded-3xl p-8 text-center group">
+            <div class="flex justify-center mb-4 group-hover:animate-bounce">
+              <svg
+                class="w-16 h-16 text-[#5865F2]"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-2 text-purple-400">Discord</h3>
+            <p class="text-gray-400">Hang with the flippers</p>
+            <!-- <p class="text-yellow-400 mt-2">discord.gg/flipcoin</p> -->
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-6 reveal">
+          <a
+            href="#"
+            class="card-glow rounded-2xl p-6 text-center hover:scale-105 transition-transform"
+          >
+            <div class="text-4xl mb-2">📊</div>
+            <div class="font-bold">DexScreener</div>
+          </a>
+          <a
+            href="#"
+            class="card-glow rounded-2xl p-6 text-center hover:scale-105 transition-transform"
+          >
+            <div class="text-4xl mb-2">📈</div>
+            <div class="font-bold">DexTools</div>
+          </a>
+          <a
+            href="#"
+            class="card-glow rounded-2xl p-6 text-center hover:scale-105 transition-transform"
+          >
+            <div class="text-4xl mb-2">🦎</div>
+            <div class="font-bold">CoinGecko</div>
+          </a>
+          <a
+            href="#"
+            class="card-glow rounded-2xl p-6 text-center hover:scale-105 transition-transform"
+          >
+            <div class="text-4xl mb-2">📰</div>
+            <div class="font-bold">CoinMarketCap</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Marquee -->
+    <div
+      class="marquee-container bg-gradient-to-r from-green-500 via-cyan-500 to-blue-500 py-3"
+    >
+      <div class="marquee-content font-bold text-xl text-white">
+        <span class="mx-8">🪙 FLIP FLIP FLIP 🪙</span>
+        <span class="mx-8">🌕 TO THE MOON 🌕</span>
+        <span class="mx-8">💎 DIAMOND HANDS 💎</span>
+        <span class="mx-8">🦍 APE IN 🦍</span>
+        <span class="mx-8">🚀 LFG 🚀</span>
+        <span class="mx-8">🪙 FLIP FLIP FLIP 🪙</span>
+        <span class="mx-8">🌕 TO THE MOON 🌕</span>
+        <span class="mx-8">💎 DIAMOND HANDS 💎</span>
+        <span class="mx-8">🦍 APE IN 🦍</span>
+        <span class="mx-8">🚀 LFG 🚀</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-black/30">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div
+              class="logo text-4xl text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-yellow-400 to-pink-400 mb-4"
+            >
+              $FLIP
+            </div>
+            <p class="text-gray-400">
+              What the $flip is goin on?! The most entertaining meme coin on
+              Solana.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4 text-yellow-400">Quick Links</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#home" class="hover:text-white transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#about" class="hover:text-white transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#tokenomics" class="hover:text-white transition-colors"
+                  >Tokenomics</a
+                >
+              </li>
+              <li>
+                <a href="#howtobuy" class="hover:text-white transition-colors"
+                  >How to Buy</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4 text-cyan-400">Charts & Trade</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition-colors"></a>
+                  DexTools</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors"
+                  >DexScreener</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  CoinGecko</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  CoinMarketCap</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4 text-pink-400">Community</h4>
+            <div class="flex gap-4 flex-wrap">
+                        <a href="#" class="social-icon bg-cyan-500 hover:bg-cyan-400">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon bg-blue-500 hover:bg-blue-400">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon bg-purple-500 hover:bg-purple-400">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon bg-red-500 hover:bg-red-400">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-700 pt-8 text-center">
+          <p class="text-gray-400 mb-4">
+            ⚠️ Disclaimer: $FLIP is a meme coin with no intrinsic value. Crypto
+            is risky - only invest what you can afford to lose! DYOR! 🧠
+          </p>
+          <p class="text-gray-500">
+            © 2024 $FLIP. All rights reserved. Made with by the Flip Fam
+          </p>
+          <div class="mt-4 text-4xl animate-bounce">🪙</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Create stars
+      function createStars() {
+        const starsContainer = document.getElementById("stars");
+        for (let i = 0; i < 100; i++) {
+          const star = document.createElement("div");
+          star.className = "star";
+          star.style.left = Math.random() * 100 + "%";
+          star.style.top = Math.random() * 100 + "%";
+          star.style.animationDelay = Math.random() * 2 + "s";
+          star.style.width = Math.random() * 3 + 1 + "px";
+          star.style.height = star.style.width;
+          starsContainer.appendChild(star);
+        }
+      }
+      createStars();
+
+      // Mobile menu toggle
+      function toggleMobileMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+
+      // Copy address
+      function copyAddress() {
+        navigator.clipboard.writeText(
+          "FLiPxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        );
+        alert("Contract address copied! 📋");
+      }
+
+      // Scroll reveal animation
+      function reveal() {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach((element) => {
+          const windowHeight = window.innerHeight;
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+
+          if (elementTop < windowHeight - elementVisible) {
+            element.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", reveal);
+      reveal();
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Navbar scroll effect
+      window.addEventListener("scroll", () => {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 100) {
+          navbar.style.background = "rgba(26, 26, 46, 0.95)";
+        } else {
+          navbar.style.background = "rgba(26, 26, 46, 0.8)";
+        }
+      });
+
+      // Add some random floating emojis on click
+      document.addEventListener("click", (e) => {
+        const emojis = ["🪙", "✨", "💫", "⭐", "🚀", "💎", "🌙"];
+        const emoji = document.createElement("div");
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.position = "fixed";
+        emoji.style.left = e.clientX + "px";
+        emoji.style.top = e.clientY + "px";
+        emoji.style.fontSize = "2rem";
+        emoji.style.pointerEvents = "none";
+        emoji.style.zIndex = "9999";
+        emoji.style.animation = "float 1s ease-out forwards";
+        emoji.style.opacity = "1";
+        document.body.appendChild(emoji);
+
+        setTimeout(() => emoji.remove(), 1000);
+      });
+    </script>
+  </body>
+</html>
